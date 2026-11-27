@@ -1,0 +1,53 @@
+name: hw2_recipe
+base: ..\..\DeepDataMiningLearning\DeepDataMiningLearning\llm\nanolm\configs\laptop\L4q_gpt_fineweb_quick.yaml
+out_dir: ..\..\..\hw2\results
+seeds: [1337, 42]
+common:
+  data.shard_dir: ..\..\..\hw2\data\golf\fineweb10B_sp1024
+  data.tokenizer: 'sp:..\..\..\hw2\data\golf\tokenizers\fineweb_1024_bpe.model'
+  train.max_time_sec: 0
+  train.save_checkpoint: false
+  eval.sample_tokens: 0
+runs:
+  - name: textbook
+    overrides:
+      model.norm: layernorm
+      model.pos: learned
+      model.mlp: gelu
+      model.bias: true
+      train.optimizer: adamw
+      train.lr: 0.001
+      train.schedule: cosine
+  - name: rmsnorm_rope
+    overrides:
+      model.norm: rmsnorm
+      model.pos: rope
+      model.mlp: gelu
+      model.bias: false
+      train.optimizer: adamw
+      train.lr: 0.001
+      train.schedule: cosine
+  - name: wsd_adamw
+    overrides:
+      model.norm: rmsnorm
+      model.pos: rope
+      model.mlp: gelu
+      model.bias: false
+      train.optimizer: adamw
+      train.lr: 0.001
+      train.schedule: wsd
+      train.warmdown_frac: 0.3
+      train.min_lr_frac: 0
+  - name: muon_wsd
+    overrides:
+      model.norm: rmsnorm
+      model.pos: rope
+      model.mlp: gelu
+      model.bias: false
+      train.optimizer: muon
+      train.lr: 0.003
+      train.embed_lr: 0.003
+      train.matrix_lr: 0.02
+      train.schedule: wsd
+      train.warmdown_frac: 0.3
+      train.min_lr_frac: 0

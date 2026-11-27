@@ -1,0 +1,50 @@
+name: hw2_swiglu_extra
+base: ..\..\DeepDataMiningLearning\DeepDataMiningLearning\llm\nanolm\configs\laptop\L4q_gpt_fineweb_quick.yaml
+out_dir: ..\..\..\hw2\results
+seeds: [1337, 42]
+common:
+  data.shard_dir: ..\..\..\hw2\data\golf\fineweb10B_sp1024
+  data.tokenizer: 'sp:..\..\..\hw2\data\golf\tokenizers\fineweb_1024_bpe.model'
+  model.norm: rmsnorm
+  model.pos: rope
+  model.bias: false
+  train.optimizer: adamw
+  train.lr: 0.001
+  train.max_steps: 1000
+  train.max_time_sec: 0
+  train.save_checkpoint: false
+  eval.sample_tokens: 0
+runs:
+  - name: swiglu_cosine_1k
+    overrides:
+      model.mlp: swiglu
+      train.schedule: cosine
+      train.warmup_steps: 200
+  - name: gelu_constant_1k
+    overrides:
+      model.mlp: gelu
+      train.schedule: constant
+      train.warmup_steps: 200
+  - name: swiglu_constant_lr1e3_1k
+    overrides:
+      model.mlp: swiglu
+      train.schedule: constant
+      train.warmup_steps: 200
+  - name: swiglu_constant_lr5e4_1k
+    overrides:
+      model.mlp: swiglu
+      train.lr: 0.0005
+      train.schedule: constant
+      train.warmup_steps: 200
+  - name: swiglu_constant_lr1e3_2k
+    overrides:
+      model.mlp: swiglu
+      train.max_steps: 2000
+      train.schedule: constant
+      train.warmup_steps: 200
+  - name: gelu_constant_2k
+    overrides:
+      model.mlp: gelu
+      train.max_steps: 2000
+      train.schedule: constant
+      train.warmup_steps: 200

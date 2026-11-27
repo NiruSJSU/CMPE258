@@ -1,0 +1,33 @@
+name: hw2_tokenizers
+base: ..\..\DeepDataMiningLearning\DeepDataMiningLearning\llm\nanolm\configs\laptop\L3_tokenizer.yaml
+out_dir: ..\..\..\hw2\results
+seeds: [1337]
+common:
+  train.save_checkpoint: false
+  eval.sample_tokens: 0
+runs:
+  - name: char
+    overrides: {data.tokenizer: char}
+  - name: byte
+    overrides: {data.tokenizer: byte}
+  - name: word_2048
+    overrides: {data.tokenizer: "word:2048"}
+  - name: word_8192
+    overrides: {data.tokenizer: "word:8192"}
+  - name: sp_bpe_512
+    overrides: {data.tokenizer: "sp_train:bpe:512"}
+  - name: gpt2_bpe
+    overrides: {data.tokenizer: gpt2, train.batch_size: 8, train.grad_accum: 4}
+  - name: gpt2_small_embedding
+    overrides:
+      data.tokenizer: gpt2
+      train.batch_size: 8
+      train.grad_accum: 4
+      model.dim: 128
+  - name: gpt2_early_stop_500
+    overrides:
+      data.tokenizer: gpt2
+      train.batch_size: 8
+      train.grad_accum: 4
+      train.max_steps: 500
+      train.max_time_sec: 0

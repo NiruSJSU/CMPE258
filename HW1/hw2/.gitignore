@@ -1,0 +1,10 @@
+data/
+results/**/CLAIM
+results/**/*.pt
+results/**/config.yaml
+results/**/eval_log.jsonl
+results/**/meta.json
+results/**/metrics.json
+results/**/stdout.log
+results/**/sweep.yaml
+results/**/train_log.jsonl

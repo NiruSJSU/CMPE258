@@ -1,0 +1,28 @@
+name: hw2_scaling
+base: ..\..\DeepDataMiningLearning\DeepDataMiningLearning\llm\nanolm\configs\laptop\L4q_gpt_fineweb_quick.yaml
+out_dir: ..\..\..\hw2\results
+seeds: [1337]
+common:
+  data.shard_dir: ..\..\..\hw2\data\golf\fineweb10B_sp1024
+  data.tokenizer: 'sp:..\..\..\hw2\data\golf\tokenizers\fineweb_1024_bpe.model'
+  model.norm: rmsnorm
+  model.pos: rope
+  model.mlp: gelu
+  model.bias: false
+  train.optimizer: adamw
+  train.lr: 0.001
+  train.schedule: cosine
+  train.max_steps: 1000
+  train.max_time_sec: 0
+  train.eval_every: 250
+  train.save_checkpoint: false
+  eval.sample_tokens: 0
+runs:
+  - name: d192_l3
+    overrides: {model.dim: 192, model.n_layers: 3, model.n_heads: 3}
+  - name: d256_l4
+    overrides: {model.dim: 256, model.n_layers: 4, model.n_heads: 4}
+  - name: d384_l6
+    overrides: {model.dim: 384, model.n_layers: 6, model.n_heads: 6}
+  - name: d512_l8
+    overrides: {model.dim: 512, model.n_layers: 8, model.n_heads: 8}
