@@ -1,0 +1,7 @@
+beta,seed,train_examples,val_examples,before_reward_accuracy,after_reward_accuracy,before_reward_margin,after_reward_margin,policy_prefers_chosen_before,policy_prefers_chosen_after,run_dir
+0.05,1337,800,100,0.5,0.66,5.340577786228096e-08,0.4686080312728882,0.61,0.65,C:\Users\malad\Desktop\SJSU_Work\CMPE-258\HW1\hw3\results\dpo\beta0.05_s1337
+0.05,42,800,100,0.5,0.68,-4.901885995423072e-07,0.519890984594822,0.61,0.67,C:\Users\malad\Desktop\SJSU_Work\CMPE-258\HW1\hw3\results\dpo\beta0.05_s42
+0.1,1337,800,100,0.5,0.68,2.5558472685816016e-07,0.6314439210295677,0.61,0.63,C:\Users\malad\Desktop\SJSU_Work\CMPE-258\HW1\hw3\results\dpo\beta0.1_s1337
+0.1,42,800,100,0.5,0.71,-7.591247796767675e-07,0.732809910774231,0.61,0.66,C:\Users\malad\Desktop\SJSU_Work\CMPE-258\HW1\hw3\results\dpo\beta0.1_s42
+0.5,1337,800,100,0.5,0.65,-2.288818359375e-06,1.2298267602920532,0.61,0.59,C:\Users\malad\Desktop\SJSU_Work\CMPE-258\HW1\hw3\results\dpo\beta0.5_s1337
+0.5,42,800,100,0.5,0.72,4.57763671875e-07,1.6761929416656494,0.61,0.6,C:\Users\malad\Desktop\SJSU_Work\CMPE-258\HW1\hw3\results\dpo\beta0.5_s42

@@ -1,0 +1,16 @@
+name: hw4_parameter_golf_laptop
+base: baseline.yaml
+out_dir: ..\..\..\hw4\results
+seeds: [1337, 42, 7]
+runs:
+  - name: baseline
+  - name: leaky_relu2
+    overrides:
+      model.mlp: leaky_relu2
+  - name: sliding_window_256
+    overrides:
+      model.sliding_window_size: 256
+  - name: final_stack
+    overrides:
+      model.mlp: leaky_relu2
+      model.sliding_window_size: 256

@@ -1,0 +1,16 @@
+name: hw3_sft_alignment_tax
+out_dir: ..\..\..\hw3\results\benchmarks
+batch_size: 8
+device: auto
+models:
+  - {name: SmolLM2-360M-base, hf: HuggingFaceTB/SmolLM2-360M, dtype: float32}
+  - {name: SmolLM2-360M-sft-r16-s1337, hf: HuggingFaceTB/SmolLM2-360M, peft: ..\..\..\hw3\results\sft\r16_s1337\adapter, dtype: float32}
+task_groups:
+  knowledge:
+    tasks: [arc_easy, arc_challenge, hellaswag, mmlu]
+    num_fewshot: 0
+    limit: 300
+  math:
+    tasks: [gsm8k]
+    num_fewshot: 5
+    limit: 100

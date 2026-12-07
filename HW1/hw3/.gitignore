@@ -1,0 +1,13 @@
+data/
+results/**/adapter/
+results/**/checkpoint-*/
+results/**/*.safetensors
+results/**/*.pt
+results/**/config.yaml
+results/**/DONE
+results/**/meta.json
+results/**/stdout.log
+results/**/train_log.jsonl
+results/**/eval_log.jsonl
+results/**/metrics.json
+results/**/results_*.json

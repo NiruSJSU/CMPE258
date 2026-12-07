@@ -1,0 +1,14 @@
+name: hw3_eval_bpb
+out_dir: ..\..\..\hw3\results\eval_bpb
+model:
+  name: HuggingFaceTB/SmolLM2-360M
+  dtype: bf16
+  lora: false
+data:
+  format: golf_val
+  shard_dir: ..\..\..\hw2\data\golf\fineweb10B_sp1024
+  shard_tokenizer: 'sp:..\..\..\hw2\data\golf\tokenizers\fineweb_1024_bpe.model'
+  eval_docs: 200
+train:
+  method: eval_bpb
+  ctx_len: 1024

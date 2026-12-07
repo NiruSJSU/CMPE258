@@ -1,0 +1,5 @@
+defaults: [../../DeepDataMiningLearning/DeepDataMiningLearning/llm/nanolm/configs/laptop/L5_golf_mini.yaml]
+name: hw4_baseline
+data:
+  shard_dir: ..\..\..\hw2\data\golf\fineweb10B_sp1024
+  tokenizer: sp:..\..\..\hw2\data\golf\tokenizers\fineweb_1024_bpe.model
