@@ -37,14 +37,12 @@ $python = (Resolve-Path ..\..\..\..\.venv-gpu\Scripts\python.exe).Path
 & $python -m nanolm.analyze ..\..\..\hw4\results\sweeps\hw4_parameter_golf_laptop `
   --baseline baseline --metric val_bpb
 
-# Quantization/compressor sweep on each final-stack seed; use the raw 2M-token bpb
-# as the reference and report the round-trip gap, bytes, and budget fit.
-foreach ($seed in @(1337, 42, 7)) {
-  & $python -m nanolm.compress `
-    ..\..\..\hw4\results\sweeps\hw4_parameter_golf_laptop\final_stack_s$seed `
-    --bits 8 6 5 4 --compressors zlib lzma --strides 0 `
-    --eval-tokens 2097152
-}
+# Quantization/compressor sweep on the selected final checkpoint (LeakyReLU²,
+# seed 42); report round-trip gap, bytes, and budget fit.
+& $python -m nanolm.compress `
+  ..\..\..\hw4\results\sweeps\hw4_parameter_golf_laptop\leaky_relu2_s42 `
+  --bits 8 6 5 4 --compressors zlib lzma --strides 0 `
+  --eval-tokens 2097152
 
 # Correctness suite, including causal and local-receptive-field checks.
 & $python -m pytest nanolm\tests\test_nanolm.py -q
