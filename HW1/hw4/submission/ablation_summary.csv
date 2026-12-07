@@ -1,0 +1,5 @@
+configuration,seed_1337_val_bpb,seed_42_val_bpb,seed_7_val_bpb,mean_val_bpb,std_val_bpb,paired_delta_vs_baseline,paired_p,mean_train_minutes,mean_artifact_mb
+baseline,1.632397,1.635223,1.636975,1.6349,0.0023,0.0000,,5.2293,6.1131
+leaky_relu2,1.628069,1.630084,1.632349,1.6302,0.0021,-0.0047,0.0025,4.9933,6.1221
+sliding_window_256,1.640730,1.642250,1.646299,1.6431,0.0029,0.0082,0.0065,5.2534,6.1127
+final_stack,1.634939,1.637022,1.639618,1.6372,0.0023,0.0023,0.0128,5.1571,6.1252

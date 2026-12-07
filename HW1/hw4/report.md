@@ -25,12 +25,22 @@ Final bpb is scored on the first 2,097,152 validation tokens.
 All runs reached the 2,500-step cap before the 5,400-second wall-clock cap. The
 int8+LZMA artifact, including model-defining code, fit within the 6.5 MB budget.
 
+![Validation bpb training curves across the 40.96M-token budget](submission/figures/training_curves.png)
+
+*Figure 1. Periodic validation bpb estimates over training. Lower is better;
+shaded bands show the variation across the three seeds.*
+
 ## 2. One-at-a-time ablations
 
 | Technique | Seed 1337 bpb | Seed 42 bpb | Seed 7 bpb | Mean ± SD | Paired delta vs. baseline |
 |---|---:|---:|---:|---:|---:|
 | LeakyReLU² MLP | 1.6281 | 1.6301 | 1.6323 | 1.6302 ± 0.0021 | -0.0047 (paired p=0.0025) |
 | Causal sliding window, 256 tokens | 1.6407 | 1.6422 | 1.6463 | 1.6431 ± 0.0029 | +0.0082 (paired p=0.0065) |
+
+![Mean validation bpb by ablation configuration](submission/figures/validation_bpb_ablation.png)
+
+*Figure 2. Mean validation bpb by configuration; error bars show ±1 standard
+deviation across three seeds.*
 
 The sliding-window change is causal: at position *t*, attention is restricted
 to keys from `max(0, t-255)` through *t*. The unit tests check both future-token
